@@ -111,7 +111,7 @@ body {
     background:
         linear-gradient(rgba(35, 17, 8, 0.83),
         rgba(35, 17, 8, 0.83)),
-        url("image/fundo-ranch.jpeg");
+        url("../image/fundo_rancho_cavalo.png");
 
     background-size: cover;
     background-position: center;
@@ -485,3 +485,93 @@ body {
         height: 210px;
     }
 }
+
+
+/* FOOTER */
+.rodape {
+    background: #21160f;
+    color: #fff;
+    padding: 50px 8% 20px;
+}
+
+.rodape-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 35px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.rodape-coluna h2,
+.rodape-coluna h3 {
+    color: #d99a45;
+    margin-bottom: 18px;
+}
+
+.rodape-logo {
+    font-size: 25px;
+}
+
+.rodape-coluna p {
+    color: #d6c8b9;
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+.rodape-coluna ul {
+    list-style: none;
+    padding: 0;
+}
+
+.rodape-coluna ul li {
+    margin-bottom: 10px;
+}
+
+.rodape-coluna a {
+    color: #d6c8b9;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.rodape-coluna a:hover {
+    color: #e6a34c;
+    padding-left: 5px;
+}
+
+.redes-sociais {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.rodape-final {
+    border-top: 1px solid #5a4030;
+    margin-top: 40px;
+    padding-top: 20px;
+    text-align: center;
+    color: #b9a99b;
+    font-size: 14px;
+}
+
+.rodape-final p {
+    margin-bottom: 8px;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 900px) {
+    .rodape-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .rodape-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .redes-sociais {
+        align-items: center;
+    }
+}
+
