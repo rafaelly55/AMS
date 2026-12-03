@@ -1,133 +1,117 @@
-/* =================================
-   SABOR DO RANCH - FOTOS DO AMBIENTE
-   (mesmo padrão visual do style.css)
-================================= */
+/* =========================================
+   FOTOS.CSS - fotos do rancho e eventos
+   Flexbox: cabeçalho, menu e botões
+   Grid: galeria de fotos e de eventos
+   Responsivo: @media no final do arquivo
+========================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Rye&family=Roboto:wght@400;500;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Rye&family=Roboto:wght@400;700&display=swap');
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    scroll-behavior: smooth;
 }
 
 :root {
-    --marrom-escuro: #28150d;
+    --escuro: #28150d;
     --marrom: #4b2818;
-    --marrom-medio: #704126;
     --caramelo: #bd793b;
     --dourado: #e6ae60;
     --creme: #f5e6c9;
-    --bege: #ead3ad;
     --branco: #fffaf1;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
     font-family: 'Roboto', sans-serif;
-    background-color: var(--creme);
-    color: var(--marrom-escuro);
+    background: var(--creme);
+    color: var(--escuro);
     line-height: 1.6;
 }
 
-/* =================================
-   CABEÇALHO
-================================= */
-
+/* ---------- Cabeçalho (FLEXBOX) ---------- */
 header {
-    background: linear-gradient(90deg, #24120b, #58321d, #24120b);
-    padding: 18px 5%;
     display: flex;
-    align-items: center;
     justify-content: space-between;
+    align-items: center;
     flex-wrap: wrap;
-    gap: 20px;
+    gap: 15px;
+    padding: 15px 5%;
+    background: var(--escuro);
     border-bottom: 4px solid var(--caramelo);
-    position: sticky;
-    top: 0;
-    z-index: 1000;
 }
 
 .logo-container img {
-    height: 70px;
     width: 70px;
+    height: 70px;
     object-fit: cover;
     border-radius: 50%;
     border: 3px solid var(--dourado);
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
-    display: block;
 }
 
 header h1 {
     font-family: 'Rye', serif;
-    color: var(--dourado);
     font-size: 28px;
-    text-shadow: 2px 2px 4px #000;
+    color: var(--dourado);
 }
 
-header nav {
+nav {
     display: flex;
-    align-items: center;
     flex-wrap: wrap;
-    gap: 18px;
+    gap: 15px;
 }
 
-header nav a {
+nav a {
     color: var(--branco);
     text-decoration: none;
-    font-size: 13px;
     font-weight: bold;
-    transition: 0.3s;
+    font-size: 14px;
 }
 
-header nav a:hover {
+nav a:hover {
     color: var(--dourado);
 }
 
-/* =================================
-   BOAS-VINDAS
-================================= */
+/* ---------- Conteúdo ---------- */
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+h2 {
+    font-family: 'Rye', serif;
+    color: var(--marrom);
+    text-align: center;
+    margin-bottom: 20px;
+}
 
 .boas-vindas {
-    padding: 90px 8%;
     text-align: center;
+    padding: 30px;
+    margin-bottom: 40px;
+    background: var(--marrom);
     color: var(--branco);
-    background:
-        linear-gradient(rgba(35, 17, 8, 0.83), rgba(35, 17, 8, 0.83)),
-        url("../image/fundo_rancho_cavalo.png");
-    background-size: cover;
-    background-position: center;
+    border-radius: 14px;
 }
 
 .boas-vindas h2 {
-    font-family: 'Rye', serif;
-    font-size: clamp(28px, 4.5vw, 48px);
     color: var(--dourado);
-    line-height: 1.2;
-    margin-bottom: 25px;
 }
 
-.boas-vindas p {
-    max-width: 800px;
-    margin: 0 auto;
-    font-size: 18px;
-    line-height: 1.8;
-}
-
-/* =================================
-   SEÇÕES DE FOTOS E EVENTOS
-================================= */
-
+/* ---------- Galeria (GRID) ---------- */
+/* As duas seções são grids. O título e o texto ocupam a linha toda
+   (grid-column: 1 / -1) e os cards se encaixam nas colunas. */
 #fotos,
 #eventos {
-    padding: 75px 7%;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 28px;
-}
-
-#eventos {
-    background: linear-gradient(135deg, #321b10, #4b2818);
+    gap: 25px;
+    margin-bottom: 50px;
 }
 
 #fotos > h2,
@@ -137,217 +121,137 @@ header nav a:hover {
     text-align: center;
 }
 
-#fotos > h2,
-#eventos > h2 {
-    font-family: 'Rye', serif;
-    font-size: clamp(25px, 3vw, 36px);
-    color: var(--marrom);
-}
-
-#eventos > h2 {
-    color: var(--dourado);
-}
-
-#eventos > p {
-    color: var(--branco);
-    max-width: 750px;
-    margin: -15px auto 15px;
-}
-
-/* CARDS */
-
+/* ---------- Cards (FLEXBOX em coluna) ---------- */
 .card-foto,
 .card-evento {
-    background: var(--branco);
-    border-radius: 15px;
-    overflow: hidden;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-    transition: 0.3s;
     display: flex;
     flex-direction: column;
-}
-
-.card-foto {
-    border-bottom: 5px solid var(--caramelo);
-}
-
-.card-evento {
-    border: 2px solid var(--dourado);
-}
-
-.card-foto:hover,
-.card-evento:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+    background: var(--branco);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.2);
 }
 
 .card-foto img,
 .card-evento img {
     width: 100%;
-    height: 230px;
+    height: 220px;
     object-fit: cover;
-    display: block;
-    transition: 0.4s;
-}
-
-.card-foto:hover img,
-.card-evento:hover img {
-    transform: scale(1.03);
 }
 
 .card-foto h3,
 .card-evento h3 {
     font-family: 'Rye', serif;
-    font-size: 19px;
+    font-size: 18px;
     color: var(--marrom);
-    padding: 20px 22px 10px;
+    padding: 15px 18px 5px;
 }
 
 .card-foto p,
 .card-evento p {
+    padding: 0 18px 18px;
     font-size: 14px;
-    color: #624832;
-    line-height: 1.7;
-    padding: 0 22px 22px;
 }
 
-/* =================================
-   CONTATO / CHAMADA
-================================= */
-
+/* ---------- Chamada final (FLEXBOX com quebra de linha) ---------- */
 .chamada {
-    padding: 75px 7%;
+    display: flex;
+    flex-wrap: wrap;               /* botões vão para a linha de baixo se faltar espaço */
+    justify-content: center;
+    gap: 12px;
     text-align: center;
-    background: var(--bege);
-    border-top: 4px solid var(--caramelo);
+    padding: 40px 20px;
+    background: var(--marrom);
+    color: var(--branco);
+    border-radius: 14px;
+}
+
+.chamada h2,
+.chamada h3,
+.chamada p {
+    width: 100%;                   /* texto ocupa a linha toda */
+    color: var(--branco);
 }
 
 .chamada h2 {
-    font-family: 'Rye', serif;
-    font-size: clamp(25px, 3vw, 36px);
-    color: var(--marrom);
-    margin-bottom: 15px;
-}
-
-.chamada h3 {
-    color: var(--marrom-medio);
-    margin-bottom: 8px;
-}
-
-.chamada p {
-    margin-bottom: 30px;
+    color: var(--dourado);
 }
 
 .botao,
 .botao-secundario,
 .botao-terciaro {
     display: inline-block;
-    margin: 8px;
     padding: 12px 22px;
-    border-radius: 7px;
+    border-radius: 8px;
     text-decoration: none;
     font-weight: bold;
-    transition: 0.3s;
 }
 
 .botao {
-    background: var(--caramelo);
-    color: #fff;
+    background: #25a244;
+    color: white;
 }
 
 .botao-secundario {
-    background: var(--marrom);
-    color: var(--dourado);
+    background: var(--dourado);
+    color: var(--escuro);
 }
 
 .botao-terciaro {
-    background: var(--dourado);
-    color: var(--marrom-escuro);
+    background: transparent;
+    color: var(--branco);
+    border: 2px solid var(--branco);
 }
 
 .botao:hover,
 .botao-secundario:hover,
 .botao-terciaro:hover {
-    background: var(--marrom-escuro);
-    color: var(--dourado);
-    transform: translateY(-3px);
+    opacity: 0.85;
 }
 
-/* =================================
-   RODAPÉ
-================================= */
-
+/* ---------- Rodapé ---------- */
 footer {
+    text-align: center;
+    padding: 20px;
     background: #21160f;
     color: #b9a99b;
-    text-align: center;
-    padding: 25px 8%;
     font-size: 14px;
-    border-top: 4px solid var(--caramelo);
 }
 
-/* =================================
-   RESPONSIVIDADE
-================================= */
+/* =========================================
+   RESPONSIVIDADE (@media)
+========================================= */
 
-@media (max-width: 900px) {
+@media (max-width: 700px) {
     header {
-        flex-direction: column;
-        position: relative;
+        flex-direction: column;       /* tudo empilhado e centralizado */
         text-align: center;
     }
 
-    header nav {
+    nav {
         justify-content: center;
-    }
-}
-
-@media (max-width: 600px) {
-    header {
-        padding: 18px 12px;
     }
 
     header h1 {
         font-size: 24px;
     }
 
-    header nav {
-        flex-direction: column;
-        gap: 12px;
-    }
-
-    header nav a {
-        font-size: 14px;
-    }
-
-    .boas-vindas {
-        padding: 60px 20px;
-    }
-
-    .boas-vindas p {
-        font-size: 15px;
-    }
-
-    #fotos,
-    #eventos,
+    .boas-vindas,
     .chamada {
-        padding: 50px 18px;
+        padding: 25px 15px;
     }
+}
 
-    #fotos,
-    #eventos {
-        grid-template-columns: 1fr;
+@media (max-width: 450px) {
+    .botao,
+    .botao-secundario,
+    .botao-terciaro {
+        width: 100%;                  /* botões ocupam a largura toda */
+        text-align: center;
     }
 
     .card-foto img,
     .card-evento img {
-        height: 210px;
-    }
-
-    .botao,
-    .botao-secundario,
-    .botao-terciaro {
-        display: block;
-        margin: 10px 0;
+        height: 190px;
     }
 }
