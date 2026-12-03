@@ -1,0 +1,329 @@
+/* =================================
+   SABOR DO RANCH - SOBRE NÓS
+   (mesmo padrão visual do style.css)
+================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Rye&family=Roboto:wght@400;500;700;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --marrom-escuro: #28150d;
+    --marrom: #4b2818;
+    --marrom-medio: #704126;
+    --caramelo: #bd793b;
+    --dourado: #e6ae60;
+    --creme: #f5e6c9;
+    --bege: #ead3ad;
+    --branco: #fffaf1;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--creme);
+    color: var(--marrom-escuro);
+    line-height: 1.6;
+}
+
+/* =================================
+   CABEÇALHO
+================================= */
+
+header {
+    background: linear-gradient(90deg, #24120b, #58321d, #24120b);
+    padding: 18px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    border-bottom: 4px solid var(--caramelo);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo-container img {
+    height: 70px;
+    width: 70px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--dourado);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
+    display: block;
+}
+
+header h1 {
+    font-family: 'Rye', serif;
+    color: var(--dourado);
+    font-size: 28px;
+    text-shadow: 2px 2px 4px #000;
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+header nav a {
+    color: var(--branco);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+header nav a:hover {
+    color: var(--dourado);
+}
+
+/* =================================
+   PADRÃO DAS SEÇÕES
+================================= */
+
+main > section {
+    padding: 75px 7%;
+}
+
+main > section h2 {
+    font-family: 'Rye', serif;
+    text-align: center;
+    color: var(--marrom);
+    font-size: clamp(25px, 3vw, 36px);
+    margin-bottom: 40px;
+}
+
+/* =================================
+   COMO TUDO COMEÇOU
+================================= */
+
+#sobre {
+    color: var(--branco);
+    background:
+        linear-gradient(rgba(35, 17, 8, 0.85), rgba(35, 17, 8, 0.85)),
+        url("../image/fundo_rancho_cavalo.png");
+    background-size: cover;
+    background-position: center;
+}
+
+#sobre h2 {
+    color: var(--dourado);
+    font-size: clamp(28px, 4.5vw, 48px);
+}
+
+#sobre p {
+    max-width: 850px;
+    margin: 0 auto 20px;
+    font-size: 17px;
+    line-height: 1.9;
+    text-align: justify;
+}
+
+#sobre strong {
+    color: var(--dourado);
+}
+
+/* =================================
+   DIFERENCIAIS E O QUE VOCÊ ENCONTRA
+================================= */
+
+#diferenciais ul,
+#encontra ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+#diferenciais li {
+    background: var(--branco);
+    padding: 30px;
+    border-radius: 12px;
+    border-left: 6px solid var(--caramelo);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+    color: #634532;
+    line-height: 1.7;
+    transition: 0.3s;
+}
+
+#diferenciais li:hover {
+    transform: translateY(-5px);
+}
+
+#diferenciais li strong,
+#encontra li strong {
+    display: block;
+    font-family: 'Rye', serif;
+    font-weight: normal;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+#diferenciais li strong {
+    color: var(--marrom);
+}
+
+/* seção escura */
+
+#encontra {
+    background: linear-gradient(135deg, #321b10, #4b2818);
+}
+
+#encontra h2 {
+    color: var(--dourado);
+}
+
+#encontra li {
+    background: rgba(255, 250, 241, 0.06);
+    padding: 30px;
+    border-radius: 15px;
+    border: 2px solid var(--dourado);
+    color: var(--bege);
+    line-height: 1.7;
+    transition: 0.3s;
+}
+
+#encontra li:hover {
+    background: rgba(189, 121, 59, 0.25);
+    transform: translateY(-5px);
+}
+
+#encontra li strong {
+    color: var(--dourado);
+}
+
+/* =================================
+   ENDEREÇO E HORÁRIOS
+================================= */
+
+#endereco,
+#horarios {
+    text-align: center;
+}
+
+#endereco {
+    padding-bottom: 35px;
+}
+
+#horarios {
+    padding-top: 0;
+}
+
+#endereco h2,
+#horarios h2 {
+    margin-bottom: 25px;
+}
+
+#endereco address,
+#horarios p {
+    max-width: 650px;
+    margin: 0 auto;
+    background: var(--branco);
+    padding: 28px;
+    border-radius: 12px;
+    border-top: 6px solid var(--caramelo);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+    font-style: normal;
+    font-size: 17px;
+    line-height: 1.9;
+    color: #634532;
+}
+
+#endereco em {
+    color: var(--marrom-medio);
+}
+
+#horarios strong {
+    color: var(--marrom);
+}
+
+/* =================================
+   MAPA
+   (a seção já tem estilo inline; aqui só ajustes)
+================================= */
+
+#mapa h2 {
+    color: var(--dourado);
+}
+
+#mapa a img {
+    transition: 0.4s;
+}
+
+#mapa a:hover img {
+    transform: scale(1.03);
+    filter: brightness(1.1);
+}
+
+/* =================================
+   RODAPÉ
+================================= */
+
+footer {
+    background: #21160f;
+    color: #b9a99b;
+    text-align: center;
+    padding: 25px 8%;
+    font-size: 14px;
+    border-top: 4px solid var(--caramelo);
+}
+
+/* =================================
+   RESPONSIVIDADE
+================================= */
+
+@media (max-width: 900px) {
+    header {
+        flex-direction: column;
+        position: relative;
+        text-align: center;
+    }
+
+    header nav {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 18px 12px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    header nav {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    header nav a {
+        font-size: 14px;
+    }
+
+    main > section {
+        padding: 50px 18px;
+    }
+
+    #sobre p {
+        font-size: 15px;
+        text-align: left;
+    }
+
+    #diferenciais ul,
+    #encontra ul {
+        grid-template-columns: 1fr;
+    }
+
+    #mapa a img {
+        height: 260px !important;
+    }
+}

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservas - Sabor do Ranch</title>
+    <link rel="stylesheet" href="../CSS/reserva.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="../image/logo.jpeg" alt="Logo da Hamburgueria Sabor do Ranch">
+        </div>
+
+        <h1>Reserve sua Mesa</h1>
+
+        <nav>
+            <a href="./index.html">Início</a>
+            <a href="#formulario-reserva">Fazer Reserva</a>
+            <a href="#aniversarios">Aniversários e Eventos</a>
+            <a href="#regras">Informações Úteis</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- INTRODUÇÃO -->
+        <section class="introducao-reserva">
+            <h2>Garanta o seu lugar no nosso Rancho!</h2>
+            <p>
+                Seja para um jantar em família, uma noite de música country ao vivo ou uma comemoração especial, reserve sua mesa com antecedência e evite filas. Escolha o ambiente ideal e deixe o resto com a nossa equipe!
+            </p>
+        </section>
+
+        <!-- FORMULÁRIO DE RESERVA -->
+        <section id="formulario-reserva">
+            <h2>Preencha os dados da sua reserva</h2>
+
+            <form id="formReserva" onsubmit="confirmarReserva(event)">
+
+                <div>
+                    <label for="nome"><strong>Nome Completo:</strong></label><br>
+                    <input type="text" id="nome" name="nome" placeholder="Nome completo" required>
+                </div>
+                <br>
+
+                <div>
+                    <label for="whatsapp"><strong>WhatsApp para Confirmação:</strong></label><br>
+                    <input type="tel" id="whatsapp" name="whatsapp" placeholder="(14) 99999-9999" required>
+                </div>
+                <br>
+
+                <div>
+                    <label for="data"><strong>Data da Visita:</strong></label><br>
+                    <input type="date" id="data" name="data" required>
+                </div>
+                <br>
+
+                <div>
+                    <label for="horario"><strong>Horário:</strong></label><br>
+                    <select id="horario" name="horario" required>
+                        <option value="">Selecione um horário...</option>
+                        <option value="18:00">18:00 (Abertura do Rancho)</option>
+                        <option value="19:00">19:00</option>
+                        <option value="20:00">20:00 (Início da Música ao Vivo)</option>
+                        <option value="21:00">21:00</option>
+                        <option value="22:00">22:00</option>
+                    </select>
+                </div>
+                <br>
+
+                <div>
+                    <label for="pessoas"><strong>Quantidade de Pessoas:</strong></label><br>
+                    <input type="number" id="pessoas" name="pessoas" min="1" max="20" value="2" required>
+                </div>
+                <br>
+
+                <div>
+                    <label for="ambiente"><strong>Preferência de Ambiente:</strong></label><br>
+                    <select id="ambiente" name="ambiente" required>
+                        <option value="Salão Principal">Salão Principal (Próximo ao Palco)</option>
+                        <option value="Cantinho do Spirit">Área Próxima ao Cantinho do Spirit (Espaço Kids)</option>
+                        <option value="Varanda Rústica">Varanda Rústica (Área Externa)</option>
+                    </select>
+                </div>
+                <br>
+
+                <div>
+                    <label for="ocasiao"><strong>Ocasião:</strong></label><br>
+                    <select id="ocasiao" name="ocasiao">
+                        <option value="Jantar em Família / Amigos">Jantar em Família ou Amigos</option>
+                        <option value="Aniversário">Comemoração de Aniversário</option>
+                        <option value="Encontro Casal">Jantar a Dois</option>
+                        <option value="Confraternização">Confraternização</option>
+                    </select>
+                </div>
+                <br>
+
+                <div>
+                    <label for="observacoes"><strong>Observações (Opcional):</strong></label><br>
+                    <textarea id="observacoes" name="observacoes" rows="4" cols="40" placeholder="Precisa de cadeirão para bebê, acesso para cadeirante ou mesa próxima à tomada? Conte aqui!"></textarea>
+                </div>
+                <br>
+
+                <button type="submit">Confirmar Reserva no Rancho</button>
+            </form>
+
+            <!-- MENSAGEM DE CONFIRMAÇÃO QUE APARECE AO ENVIAR -->
+            <div id="mensagem-sucesso" style="display: none; margin-top: 20px; padding: 15px; background-color: #d4edda; color: #155724; border: 2px solid #28a745; border-radius: 8px;">
+                <strong>🤠 Yeehaw! Pedido de reserva recebido!</strong>
+                <p id="texto-confirmacao"></p>
+            </div>
+        </section>
+
+        <!-- ANIVERSÁRIOS E GRANDES GRUPOS -->
+        <section id="aniversarios">
+            <h2>Vai comemorar seu aniversário aqui?</h2>
+            <p>
+                Traga sua turma para celebrar no <strong>Sabor do Ranch</strong>! Aniversariantes da semana que reservarem mesa para 6 ou mais convidados ganham uma <strong>sobremesa especial da casa</strong> por nossa conta.
+            </p>
+            <p>
+                Para festas fechadas, decoração temática no <em>Cantinho do Spirit</em> ou grupos acima de 20 pessoas, fale diretamente com a nossa equipe de eventos:
+            </p>
+            <a href="https://wa.me/5514998765432" target="_blank" rel="noopener noreferrer">
+                Falar com Atendimento para Eventos (WhatsApp)
+            </a>
+        </section>
+
+        <!-- REGRAS DA RESERVA -->
+        <section id="regras">
+            <h2>Informações Importantes sobre a Reserva</h2>
+            <ul>
+                <li><strong>Tolerância de Atraso:</strong> Sua mesa ficará reservada por até <strong>15 minutos</strong> após o horário agendado.</li>
+                <li><strong>Música ao Vivo:</strong> Nossos shows country e sertanejo acontecem todas as <strong>sextas e sábados a partir das 20h</strong>.</li>
+                <li><strong>Estacionamento e Wi-Fi:</strong> Contamos com estacionamento gratuito no local e Wi-Fi livre para todos os clientes.</li>
+                <li><strong>Confirmação:</strong> Após preencher o formulário, nossa equipe envia a confirmação final pelo WhatsApp informado.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Sabor do Ranch - Hamburgueria Country. Todos os direitos reservados.</p>
+        <p>
+            Siga a gente:
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+                @sabordoranch.oficial
+            </a>
+        </p>
+    </footer>
+
+    <script>
+        // Não permite escolher datas que já passaram
+        (function () {
+            const hoje = new Date();
+            const yyyy = hoje.getFullYear();
+            const mm = String(hoje.getMonth() + 1).padStart(2, '0');
+            const dd = String(hoje.getDate()).padStart(2, '0');
+            document.getElementById('data').min = `${yyyy}-${mm}-${dd}`;
+        })();
+
+        function confirmarReserva(event) {
+            event.preventDefault(); // Evita que a página recarregue
+            const nome = document.getElementById('nome').value;
+            const pessoas = document.getElementById('pessoas').value;
+            const dataISO = document.getElementById('data').value;
+            const horario = document.getElementById('horario').value;
+            const ambiente = document.getElementById('ambiente').value;
+
+            // Converte 2026-12-25 para 25/12/2026
+            const [ano, mes, dia] = dataISO.split('-');
+            const data = `${dia}/${mes}/${ano}`;
+
+            const caixaMensagem = document.getElementById('mensagem-sucesso');
+            const texto = document.getElementById('texto-confirmacao');
+
+            texto.innerText = `Obrigado, ${nome}! Sua pré-reserva para ${pessoas} pessoa(s) no dia ${data} às ${horario} (${ambiente}) foi registrada. Enviaremos a confirmação no seu WhatsApp em instantes!`;
+            caixaMensagem.style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
